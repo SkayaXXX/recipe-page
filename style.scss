@@ -1,0 +1,229 @@
+:root {
+--bg-card: hsl(0, 0%, 100%);
+--bg-page: hsl(30, 54%, 90%);
+--border-divider: hsl(30, 18%, 87%);
+--text-main: hsl(30, 10%, 34%);
+--text-dark: hsl(24, 5%, 18%);
+--accent-brown: hsl(14, 45%, 36%);
+--accent-pink: hsl(332, 51%, 32%);
+--bg-prep: hsl(330, 100%, 98%);
+--link-color: hsl(335, 100%, 52%);
+--font-serif: 'Young Serif', serif;
+--font-sans: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-card);
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.5;
+    min-block-size: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.recipe-card {
+    max-inline-size: 46rem;
+    background-color: var(--bg-card);
+
+    &__image {
+        inline-size: 100%;
+        display: block;
+    }
+
+    &__title {
+        font-size: clamp(2.25rem, 5vw, 2.5rem);
+        font-family: var(--font-serif);
+        color: var(--text-dark);
+        font-weight: 400;
+        line-height: 1.1;
+        padding-inline: 2rem;
+        margin-block-start: 2.5rem;
+        margin-block-end: 1.5rem;
+    }
+
+    &__description {
+        padding-inline: 2rem;
+        margin-block-end: 2rem;
+    }
+
+    &__prep-time {
+        background-color: var(--bg-prep);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-inline: 2rem;
+    }
+
+    &__prep-title {
+        color: var(--accent-pink);
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1;
+        margin-block-end: 1rem;
+    }
+
+    &__prep-list {
+        padding-inline-start: 1.5rem;
+        gap: 0.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__prep-item {
+        padding-inline-start: 1rem;
+
+        &::marker {
+            color: var(--accent-pink);
+        }
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    &__ingredients {
+        margin-block: 2rem;
+        padding-block-end: 2rem;
+        margin-inline: 2rem;
+        border-block-end: 1px solid var(--border-divider);
+    }
+
+    &__section-title {
+        font-size: 1.75rem;
+        font-weight: 400;
+        color: var(--accent-brown);
+        line-height: 1;
+        margin-block-end: 1.5rem;
+        font-family: var(--font-serif);
+    }
+
+    &__ingredients-list {
+        gap: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        padding-inline-start: 1.5rem;
+    }
+
+    &__ingredients-item {
+        padding-inline-start: 1rem;
+
+        &::marker {
+            color: var(--accent-brown);
+        }
+    }
+
+    &__instructions {
+        margin-block: 2rem;
+        padding-block-end: 2rem;
+        margin-inline: 2rem;
+        border-block-end: 1px solid var(--border-divider);
+    }
+
+    &__instructions-list {
+        padding-inline-start: 1.5rem;
+        gap: 0.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__instructions-item {
+        padding-inline-start: 1rem;
+
+        &::marker {
+            color: var(--accent-brown);
+            font-weight: 700;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    &__nutrition {
+        margin-block: 2rem;
+        padding-block-end: 2rem;
+        margin-inline: 2rem;
+    }
+
+    &__nutrition-description {
+        margin-block-end: 1.5rem;
+    }
+
+    &__nutrition-table {
+        inline-size: 100%;
+        border-collapse: collapse;
+    }
+
+    &__nutrition-row {
+        border-block-end: 1px solid var(--border-divider);
+
+        &:last-child {
+            border: none;
+        }
+    }
+
+    &__nutrition-label {
+        text-align: start;
+        font-weight: 400;
+        padding-block: 0.75rem;
+        padding-inline-start: 2rem;
+        inline-size: 50%;
+    }
+
+
+    &__nutrition-value {
+        color: var(--accent-brown);
+        font-weight: 700;
+        padding-block: 0.75rem;
+        padding-inline-end: 2rem;
+        padding-inline-start: 1rem;
+    }
+
+}
+
+.attribution {
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-align: center;
+    margin-block-start: 1.5rem;
+    
+    a {
+        color: var(--link-color);
+    }
+}
+
+@media (min-width: 48rem) {
+    body {
+        background-color: var(--bg-page);
+        padding-block: 7.5rem;
+        padding-inline: 1.5rem;
+    }
+
+    .recipe-card {
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+
+        &__image {
+            border-radius: 0.75rem;
+        }
+
+        &__title, &__description, &__prep-time, &__ingredients, &__instructions, &__nutrition {
+            padding-inline: 0;
+            margin-inline: 0;
+        }
+
+        &__nutrition {
+            margin-block-end: 0; 
+            padding-block-end: 0;
+        }
+    }
+}

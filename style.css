@@ -1,0 +1,196 @@
+:root {
+  --bg-card: hsl(0, 0%, 100%);
+  --bg-page: hsl(30, 54%, 90%);
+  --border-divider: hsl(30, 18%, 87%);
+  --text-main: hsl(30, 10%, 34%);
+  --text-dark: hsl(24, 5%, 18%);
+  --accent-brown: hsl(14, 45%, 36%);
+  --accent-pink: hsl(332, 51%, 32%);
+  --bg-prep: hsl(330, 100%, 98%);
+  --link-color: hsl(335, 100%, 52%);
+  --font-serif: 'Young Serif', serif;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-card);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.recipe-card {
+  max-inline-size: 46rem;
+  background-color: var(--bg-card);
+}
+.recipe-card__image {
+  inline-size: 100%;
+  display: block;
+}
+.recipe-card__title {
+  font-size: clamp(2.25rem, 5vw, 2.5rem);
+  font-family: var(--font-serif);
+  color: var(--text-dark);
+  font-weight: 400;
+  line-height: 1.1;
+  padding-inline: 2rem;
+  margin-block-start: 2.5rem;
+  margin-block-end: 1.5rem;
+}
+.recipe-card__description {
+  padding-inline: 2rem;
+  margin-block-end: 2rem;
+}
+.recipe-card__prep-time {
+  background-color: var(--bg-prep);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-inline: 2rem;
+}
+.recipe-card__prep-title {
+  color: var(--accent-pink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-block-end: 1rem;
+}
+.recipe-card__prep-list {
+  padding-inline-start: 1.5rem;
+  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.recipe-card__prep-item {
+  padding-inline-start: 1rem;
+}
+.recipe-card__prep-item::marker {
+  color: var(--accent-pink);
+}
+.recipe-card__prep-item strong {
+  font-weight: 700;
+}
+.recipe-card__ingredients {
+  margin-block: 2rem;
+  padding-block-end: 2rem;
+  margin-inline: 2rem;
+  border-block-end: 1px solid var(--border-divider);
+}
+.recipe-card__section-title {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--accent-brown);
+  line-height: 1;
+  margin-block-end: 1.5rem;
+  font-family: var(--font-serif);
+}
+.recipe-card__ingredients-list {
+  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: 1.5rem;
+}
+.recipe-card__ingredients-item {
+  padding-inline-start: 1rem;
+}
+.recipe-card__ingredients-item::marker {
+  color: var(--accent-brown);
+}
+.recipe-card__instructions {
+  margin-block: 2rem;
+  padding-block-end: 2rem;
+  margin-inline: 2rem;
+  border-block-end: 1px solid var(--border-divider);
+}
+.recipe-card__instructions-list {
+  padding-inline-start: 1.5rem;
+  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.recipe-card__instructions-item {
+  padding-inline-start: 1rem;
+}
+.recipe-card__instructions-item::marker {
+  color: var(--accent-brown);
+  font-weight: 700;
+}
+.recipe-card__instructions-item strong {
+  font-weight: 700;
+}
+.recipe-card__nutrition {
+  margin-block: 2rem;
+  padding-block-end: 2rem;
+  margin-inline: 2rem;
+}
+.recipe-card__nutrition-description {
+  margin-block-end: 1.5rem;
+}
+.recipe-card__nutrition-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.recipe-card__nutrition-row {
+  border-block-end: 1px solid var(--border-divider);
+}
+.recipe-card__nutrition-row:last-child {
+  border: none;
+}
+.recipe-card__nutrition-label {
+  text-align: start;
+  font-weight: 400;
+  padding-block: 0.75rem;
+  padding-inline-start: 2rem;
+  inline-size: 50%;
+}
+.recipe-card__nutrition-value {
+  color: var(--accent-brown);
+  font-weight: 700;
+  padding-block: 0.75rem;
+  padding-inline-end: 2rem;
+  padding-inline-start: 1rem;
+}
+
+.attribution {
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-align: center;
+  margin-block-start: 1.5rem;
+}
+.attribution a {
+  color: var(--link-color);
+}
+
+@media (min-width: 48rem) {
+  body {
+    background-color: var(--bg-page);
+    padding-block: 7.5rem;
+    padding-inline: 1.5rem;
+  }
+  .recipe-card {
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+  }
+  .recipe-card__image {
+    border-radius: 0.75rem;
+  }
+  .recipe-card__title, .recipe-card__description, .recipe-card__prep-time, .recipe-card__ingredients, .recipe-card__instructions, .recipe-card__nutrition {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  .recipe-card__nutrition {
+    margin-block-end: 0;
+    padding-block-end: 0;
+  }
+}/*# sourceMappingURL=style.css.map */
